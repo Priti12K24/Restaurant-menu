@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Restaurant Menu</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin: 20px; }
+        .container { max-width: 600px; margin: auto; }
+        button { padding: 10px; margin: 5px; cursor: pointer; }
+        .menu { display: flex; flex-wrap: wrap; justify-content: center; }
+        .item { border: 1px solid #ddd; padding: 10px; margin: 10px; width: 150px; }
+        .cart { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Restaurant Menu</h2>
+        <div>
+            <button onclick="filterMenu('all')">All</button>
+            <button onclick="filterMenu('starters')">Starters</button>
+            <button onclick="filterMenu('main')">Main Course</button>
+            <button onclick="filterMenu('desserts')">Desserts</button>
+        </div>
+        <div class="menu" id="menu"></div>
+        <h3>Cart</h3>
+        <div class="cart" id="cart"></div>
+        <h4>Total: $<span id="total">0.00</span></h4>
+    </div>
+
+    <script>
+        let menuItems = [
+            { name: 'Spring Rolls', category: 'starters', price: 5.99 },
+            { name: 'Bruschetta', category: 'starters', price: 6.99 },
+            { name: 'Grilled Chicken', category: 'main', price: 12.99 },
+            { name: 'Pasta Alfredo', category: 'main', price: 14.99 },
+            { name: 'Cheesecake', category: 'desserts', price: 7.99 },
+            { name: 'Brownie', category: 'desserts', price: 6.49 }
+        ];
+        let cart = [];
+
+        function displayMenu(items) {
+            let menuDiv = document.getElementById('menu');
+            menuDiv.innerHTML = '';
+            items.forEach((item, index) => {
+                menuDiv.innerHTML += `
+                    <div class="item">
+                        <h4>${item.name}</h4>
+                        <p>$${item.price.toFixed(2)}</p>
+                        <button onclick="addToCart(${index})">Add to Cart</button>
+                    </div>`;
+            });
+        }
+
+        function filterMenu(category) {
+            if (category === 'all') {
+                displayMenu(menuItems);
+            } else {
+                let filteredItems = menuItems.filter(item => item.category === category);
+                displayMenu(filteredItems);
+            }
+        }
+
+        function addToCart(index) {
+            cart.push(menuItems[index]);
+            updateCart();
+        }
+
+        function updateCart() {
+            let cartDiv = document.getElementById('cart');
+            let totalSpan = document.getElementById('total');
+            cartDiv.innerHTML = '';
+            let total = 0;
+            cart.forEach((item, index) => {
+                total += item.price;
+                cartDiv.innerHTML += `
+                    <div>
+                        ${item.name} - $${item.price.toFixed(2)}
+                        <button onclick="removeFromCart(${index})">Remove</button>
+                    </div>`;
+            });
+            totalSpan.innerText = total.toFixed(2);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        displayMenu(menuItems);
+    </script>
+</body>
+</html>
